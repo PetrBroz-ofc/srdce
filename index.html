@@ -3,15 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Miluju tě</title>
+    <title>Omlouvám se - Miluju tě</title>
     <style>
-        /* Nastavení pozadí a vycentrování obsahu na střed obrazovky */
+        /* Nastavení pozadí a vycentrování obsahu */
         body {
             display: flex;
+            flex-direction: column; /* Skládá prvky pod sebe (srdce a text omluvy) */
             justify-content: center;
             align-items: center;
             height: 100vh;
-            background-color: #1a1a1a; /* Tmavé pozadí, aby srdce vyniklo */
+            background-color: #1a1a1a;
             margin: 0;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
@@ -30,32 +31,44 @@
 
         /* Vlastnosti samotného srdíčka */
         .heart-path {
-            fill: transparent; /* Zpočátku bez výplně */
-            stroke: #ff2a5f; /* Barva čáry */
-            stroke-width: 3; /* Tloušťka čáry */
+            fill: transparent;
+            stroke: #ff2a5f;
+            stroke-width: 3;
             stroke-linecap: round;
             stroke-linejoin: round;
             
-            /* Trik pro animaci kreslení */
             stroke-dasharray: 250;
             stroke-dashoffset: 250;
             
-            /* 1. Kreslení obrysu (3s) | 2. Vyplnění barvou (začíná po 3s a trvá 1s) */
+            /* 1. Kreslení obrysu (3s) | 2. Vyplnění barvou (3s-4s) */
             animation: 
                 drawHeart 3s ease-in-out forwards,
                 fillHeart 1s ease-in-out 3s forwards;
         }
 
-        /* Vlastnosti textu */
-        .text {
+        /* Vlastnosti textu "Miluju tě" uvnitř srdce */
+        .text-inside {
             font-size: 15px;
             font-weight: bold;
-            fill: white; /* Barva textu */
+            fill: white;
             text-anchor: middle;
-            opacity: 0; /* Zpočátku neviditelný */
+            opacity: 0;
             
-            /* Zobrazení textu (začíná po 3.5s a trvá 1s) */
-            animation: showText 1s ease-in-out 3.5s forwards;
+            /* Zobrazení textu (začíná po 3.5s) */
+            animation: fadeIn 1s ease-in-out 3.5s forwards;
+        }
+
+        /* Vlastnosti textu "omlouvám se" pod srdcem */
+        .text-apology {
+            color: #ff2a5f; /* Stejná barva jako srdce, nebo můžeš změnit na 'white' */
+            font-size: 28px;
+            font-weight: 300;
+            letter-spacing: 2px;
+            margin-top: -20px; /* Posunutí kousek blíž k srdíčku */
+            opacity: 0;
+            
+            /* Zobrazení textu s omluvou (začíná až po 4.5s, jako poslední) */
+            animation: fadeIn 1.5s ease-in-out 4.5s forwards;
         }
 
         /* Animační klíče pro postupné vykreslení čáry */
@@ -70,26 +83,28 @@
             100% { fill: #ff2a5f; }
         }
 
-        /* Animační klíče pro zobrazení textu */
-        @keyframes showText {
-            0% { opacity: 0; }
-            100% { opacity: 1; }
+        /* Společné animační klíče pro zobrazení obou textů */
+        @keyframes fadeIn {
+            0% { opacity: 0; transform: translateY(10px); }
+            100% { opacity: 1; transform: translateY(0); }
         }
     </style>
 </head>
 <body>
 
+    <!-- Kontejner se srdcem -->
     <div class="heart-container">
-        <!-- SVG plátno, na kterém se srdce kreslí -->
         <svg viewBox="0 0 100 100" class="animated-heart">
-            
             <!-- Křivka definující tvar srdce -->
             <path class="heart-path" d="M 50 85 C 50 85 15 55 15 30 C 15 10 40 10 50 30 C 60 10 85 10 85 30 C 85 55 50 85 50 85 Z" />
-            
-            <!-- Text umístěný uprostřed -->
-            <text x="50" y="43" class="text">Miluju tě</text>
-            
+            <!-- Text umístěný uprostřed srdce -->
+            <text x="50" y="43" class="text-inside">Miluju tě</text>
         </svg>
+    </div>
+
+    <!-- Text pod srdcem -->
+    <div class="text-apology">
+        omlouvám se
     </div>
 
 </body>
