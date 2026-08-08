@@ -1,111 +1,37 @@
-<!DOCTYPE html>
-<html lang="cs">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Omlouvám se - Miluju tě</title>
-    <style>
-        /* Nastavení pozadí a vycentrování obsahu */
-        body {
-            display: flex;
-            flex-direction: column; /* Skládá prvky pod sebe (srdce a text omluvy) */
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            background-color: #1a1a1a;
-            margin: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
+<style>
+  body {
+    margin: 0;
+    display: grid;
+    place-items: center;
+    height: 100vh;
+    background: #111;
+  }
+  
+  svg {
+    width: 180px;
+    filter: drop-shadow(0 0 15px #f258);
+  }
+  
+  path {
+    fill: #f250;
+    stroke: #f25;
+    stroke-width: 5;
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+    animation: 
+      d 3s ease-in-out forwards,
+      f 2s ease-out 3s forwards;
+  }
+  
+  @keyframes d {
+    to { stroke-dashoffset: 0; }
+  }
+  
+  @keyframes f {
+    to { fill: #f25; stroke-width: 1; }
+  }
+</style>
 
-        /* Velikost prostoru pro srdce */
-        .heart-container {
-            width: 300px;
-            height: 300px;
-        }
-
-        .animated-heart {
-            width: 100%;
-            height: 100%;
-            overflow: visible;
-        }
-
-        /* Vlastnosti samotného srdíčka */
-        .heart-path {
-            fill: transparent;
-            stroke: #ff2a5f;
-            stroke-width: 3;
-            stroke-linecap: round;
-            stroke-linejoin: round;
-            
-            stroke-dasharray: 250;
-            stroke-dashoffset: 250;
-            
-            /* 1. Kreslení obrysu (3s) | 2. Vyplnění barvou (3s-4s) */
-            animation: 
-                drawHeart 3s ease-in-out forwards,
-                fillHeart 1s ease-in-out 3s forwards;
-        }
-
-        /* Vlastnosti textu "Miluju tě" uvnitř srdce */
-        .text-inside {
-            font-size: 15px;
-            font-weight: bold;
-            fill: white;
-            text-anchor: middle;
-            opacity: 0;
-            
-            /* Zobrazení textu (začíná po 3.5s) */
-            animation: fadeIn 1s ease-in-out 3.5s forwards;
-        }
-
-        /* Vlastnosti textu "omlouvám se" pod srdcem */
-        .text-apology {
-            color: #ff2a5f; /* Stejná barva jako srdce, nebo můžeš změnit na 'white' */
-            font-size: 28px;
-            font-weight: 300;
-            letter-spacing: 2px;
-            margin-top: -20px; /* Posunutí kousek blíž k srdíčku */
-            opacity: 0;
-            
-            /* Zobrazení textu s omluvou (začíná až po 4.5s, jako poslední) */
-            animation: fadeIn 1.5s ease-in-out 4.5s forwards;
-        }
-
-        /* Animační klíče pro postupné vykreslení čáry */
-        @keyframes drawHeart {
-            0% { stroke-dashoffset: 250; }
-            100% { stroke-dashoffset: 0; }
-        }
-
-        /* Animační klíče pro vyplnění srdce barvou */
-        @keyframes fillHeart {
-            0% { fill: transparent; }
-            100% { fill: #ff2a5f; }
-        }
-
-        /* Společné animační klíče pro zobrazení obou textů */
-        @keyframes fadeIn {
-            0% { opacity: 0; transform: translateY(10px); }
-            100% { opacity: 1; transform: translateY(0); }
-        }
-    </style>
-</head>
-<body>
-
-    <!-- Kontejner se srdcem -->
-    <div class="heart-container">
-        <svg viewBox="0 0 100 100" class="animated-heart">
-            <!-- Křivka definující tvar srdce -->
-            <path class="heart-path" d="M 50 85 C 50 85 15 55 15 30 C 15 10 40 10 50 30 C 60 10 85 10 85 30 C 85 55 50 85 50 85 Z" />
-            <!-- Text umístěný uprostřed srdce -->
-            <text x="50" y="43" class="text-inside">Miluju tě</text>
-        </svg>
-    </div>
-
-    <!-- Text pod srdcem -->
-    <div class="text-apology">
-        omlouvám se
-    </div>
-
-</body>
-</html>
+<svg viewBox="0 0 100 100">
+  <path pathLength="100" d="M50 85C50 85 10 55 10 30C10 15 25 10 35 15C43 19 50 28 50 28C50 28 57 19 65 15C75 10 90 15 90 30C90 55 50 85 50 85Z"/>
+</svg>
